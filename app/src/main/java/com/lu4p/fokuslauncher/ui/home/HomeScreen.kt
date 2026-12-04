@@ -583,33 +583,46 @@ private fun HomeWidgetsSection(
             )
         }
         showWeather || screenTimeUiState.showWidget -> {
-            Column(
-                horizontalAlignment = Alignment.End,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                if (showWeather) {
-                    WeatherWidget(
-                        weather = weatherUiState.weather,
-                        useFahrenheit = weatherUiState.weatherUseFahrenheit,
-                        prominent = false,
+            // No clock: the date/battery line moves up beside weather / screen time.
+            Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
+                if (showDateOrBattery) {
+                    DateBatteryRow(
+                        date = clockUiState.currentDate,
+                        batteryPercent = clockUiState.batteryPercent,
+                        isCharging = clockUiState.isCharging,
+                        showDate = uiState.showHomeDate,
+                        showBattery = uiState.showHomeBattery,
                         outlined = outlined,
-                        onClick = onWeatherClick,
+                        onDateClick = onDateClick,
+                        modifier = Modifier.testTag("date_battery_row"),
                     )
                 }
-                if (screenTimeUiState.showWidget) {
-                    ScreenTimeWidget(
-                        durationText = screenTimeUiState.durationText.orEmpty(),
-                        outlined = outlined,
-                        onClick = onScreenTimeClick,
-                        modifier =
-                            Modifier.padding(top = if (showWeather) 4.dp else 0.dp),
-                    )
+                Spacer(Modifier.weight(1f))
+                Column(horizontalAlignment = Alignment.End) {
+                    if (showWeather) {
+                        WeatherWidget(
+                            weather = weatherUiState.weather,
+                            useFahrenheit = weatherUiState.weatherUseFahrenheit,
+                            prominent = false,
+                            outlined = outlined,
+                            onClick = onWeatherClick,
+                        )
+                    }
+                    if (screenTimeUiState.showWidget) {
+                        ScreenTimeWidget(
+                            durationText = screenTimeUiState.durationText.orEmpty(),
+                            outlined = outlined,
+                            onClick = onScreenTimeClick,
+                            modifier =
+                                Modifier.padding(top = if (showWeather) 4.dp else 0.dp),
+                        )
+                    }
                 }
             }
         }
     }
 
-    if (showDateOrBattery) {
+    if (showDateOrBattery && (showClock || !(showWeather || screenTimeUiState.showWidget))) {
         DateBatteryRow(
             date = clockUiState.currentDate,
             batteryPercent = clockUiState.batteryPercent,
