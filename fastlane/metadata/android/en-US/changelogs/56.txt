@@ -1,0 +1,9 @@
+Open app options from TalkBack’s Actions menu on the home screen and in the app drawer.
+
+Remove saved shortcuts when an app is uninstalled.
+
+Align the date and battery with weather and screen time when the clock is hidden.
+
+Remove the option to open the keyboard automatically when scrolling to the top of the app drawer.
+
+Improve Basque, Brazilian Portuguese, Hungarian, Italian, Polish, Spanish and Turkish translations.
