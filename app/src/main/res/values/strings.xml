@@ -555,6 +555,7 @@
     <string name="settings_matrix_subtitle">Get help and share feedback</string>
     <string name="settings_paypal_title">Buy me a focus break</string>
     <string name="settings_paypal_subtitle">Tip via PayPal — caffeine funds welcome</string>
+    <string name="settings_made_in_hamburg">Made with ♥️ in Hamburg</string>
 
     <!-- Settings - App drawer -->
     <string name="action_add_shortcut_to_drawer">Add %1$s to app drawer</string>
