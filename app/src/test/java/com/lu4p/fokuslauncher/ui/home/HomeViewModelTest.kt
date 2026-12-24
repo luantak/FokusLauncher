@@ -1,6 +1,8 @@
 package com.lu4p.fokuslauncher.ui.home
 
 import android.annotation.SuppressLint
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
@@ -66,6 +68,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.shadows.ShadowBuild
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -329,6 +332,26 @@ class HomeViewModelTest {
         every { batteryIntent.getIntExtra(BatteryManager.EXTRA_SCALE, -1) } returns scale
         every { batteryIntent.getIntExtra(BatteryManager.EXTRA_STATUS, -1) } returns status
         return batteryIntent
+    }
+
+    @Test
+    fun `only hide the vivo midnight alarm without a show intent`() {
+        TimeZone.setDefault(TimeZone.getTimeZone("GMT+08:00"))
+        val midnight = 1798041600000L
+        val base = RuntimeEnvironment.getApplication().applicationContext
+        val alarms = base.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val operation = PendingIntent.getBroadcast(base, 0, Intent("alarm"), PendingIntent.FLAG_IMMUTABLE)
+        fun displayed(time: Long, showIntent: PendingIntent? = null): String? {
+            alarms.setAlarmClock(AlarmManager.AlarmClockInfo(time, showIntent), operation)
+            return createViewModel(base).clockUiState.value.nextAlarm
+        }
+
+        ShadowBuild.setManufacturer("vivo")
+        assertNull(displayed(midnight))
+        assertFalse(displayed(midnight, operation).isNullOrEmpty())
+        assertFalse(displayed(midnight + 60_000).isNullOrEmpty())
+        ShadowBuild.setManufacturer("Google")
+        assertFalse(displayed(midnight).isNullOrEmpty())
     }
 
     @Test

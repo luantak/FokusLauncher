@@ -9,6 +9,7 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Process
 import android.os.UserHandle
 import android.provider.AlarmClock
@@ -101,6 +102,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.text.DateFormat as JavaDateFormat
+import java.time.Instant
+import java.time.LocalTime
+import java.time.ZoneId
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -1032,12 +1036,9 @@ class HomeViewModel @Inject constructor(
         try {
             val alarmManager =
                     context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-            val nextAlarm = alarmManager.nextAlarmClock
-            val alarmText = if (nextAlarm != null) {
-                formatNextAlarm(nextAlarm.triggerTime)
-            } else {
-                null
-            }
+            val alarmText = alarmManager.nextAlarmClock
+                ?.takeUnless { it.matchesVivoDnsFlush() }
+                ?.let { formatNextAlarm(it.triggerTime) }
             val current = _clockUiState.value
             if (current.nextAlarm != alarmText) {
                 _clockUiState.value = current.copy(nextAlarm = alarmText)
@@ -1046,6 +1047,12 @@ class HomeViewModel @Inject constructor(
             // Ignore; mocked/restricted contexts may not expose AlarmManager.
         }
     }
+
+    // Vivo registers DNS_DAILY_FLUSH as an alarm clock, but Android exposes no tag (#316).
+    private fun AlarmManager.AlarmClockInfo.matchesVivoDnsFlush(): Boolean =
+        Build.MANUFACTURER.equals("vivo", ignoreCase = true) &&
+            showIntent == null &&
+            Instant.ofEpochMilli(triggerTime).atZone(ZoneId.systemDefault()).toLocalTime() == LocalTime.MIDNIGHT
 
     private fun formatNextAlarm(triggerTime: Long): String {
         val is24Hour = DateFormat.is24HourFormat(context)
