@@ -383,4 +383,19 @@
     <string name="settings_home_note_folder" tools:ignore="MissingTranslation">Carpeta de notas</string>
     <string name="settings_home_note_folder_local" tools:ignore="MissingTranslation">Solo en Fokus. Elige una carpeta para guardar los archivos Markdown.</string>
     <string name="home_note_storage_error" tools:ignore="MissingTranslation">No se pudo guardar el archivo de notas. Se conserva el borrador. Seleccione de nuevo la carpeta de notas o desactive la opción de guardar archivos.</string>
+    <string name="home_note_edit_title">Nota</string>
+    <string name="home_note_edit_hint">Un artículo por línea...</string>
+    <string name="settings_gestures">Gestos</string>
+    <string name="settings_gestures_subtitle">Desliza y toca dos veces los accesos directos</string>
+    <string name="settings_two_finger_gestures">Deslizar con dos dedos</string>
+    <string name="settings_two_finger_up">Dos dedos arriba</string>
+    <string name="settings_two_finger_down">Dos dedos hacia abajo</string>
+    <string name="settings_two_finger_left">Dos dedos a la izquierda</string>
+    <string name="settings_two_finger_right">Dos dedos a la derecha</string>
+    <string name="settings_drawer_search_web_shortcut">Acceso directo a la búsqueda web en el cajón</string>
+    <string name="settings_drawer_search_web_shortcut_subtitle">Cuando el inicio automático esté desactivado, se mostrará un acceso directo en la parte inferior de la lista de aplicaciones para buscar en la web la consulta que haya escrito.</string>
+    <string name="drawer_web_search_shortcut_label">Buscar en la web</string>
+    <string name="settings_dot_search_shortcut_mode_label">Abrir inmediatamente</string>
+    <string name="settings_dot_search_search_mode_label">Objetivo de búsqueda</string>
+    <string name="cd_remove_alias">Eliminar acceso directo</string>
 </resources>
