@@ -60,6 +60,7 @@ fun millisUntilCountdown(
  * - `10m .. < 1h`: `15m`
  * - `< 10m`: `5m 30s` / `45s` (seconds only under 10 minutes)
  */
+
 fun formatCountdownRemaining(
         remainingMillis: Long,
         nowLabel: String,
@@ -69,29 +70,20 @@ fun formatCountdownRemaining(
     if (remainingMillis < 1_000L) return nowLabel
 
     val totalSeconds = TimeUnit.MILLISECONDS.toSeconds(remainingMillis)
-    val totalMinutes = TimeUnit.MILLISECONDS.toMinutes(remainingMillis)
-    val totalHours = TimeUnit.MILLISECONDS.toHours(remainingMillis)
-    val totalDays = TimeUnit.MILLISECONDS.toDays(remainingMillis)
 
-    return when {
-        totalDays >= 7L -> "${totalDays}d"
-        totalDays >= 1L -> {
-            val hours = totalHours % 24
-            if (hours > 0L) "${totalDays}d ${hours}h" else "${totalDays}d"
-        }
-        totalHours >= 10L -> "${totalHours}h"
-        totalHours >= 1L -> {
-            val minutes = totalMinutes % 60
-            if (minutes > 0L) "${totalHours}h ${minutes}m" else "${totalHours}h"
-        }
-        totalMinutes >= 10L -> "${totalMinutes}m"
-        totalMinutes >= 1L -> {
-            val seconds = totalSeconds % 60
-            if (seconds > 0L) "${totalMinutes}m ${seconds}s" else "${totalMinutes}m"
-        }
-        else -> "${totalSeconds}s"
+    val days = totalSeconds / 86_400
+    val hours = (totalSeconds % 86_400) / 3_600
+    val minutes = (totalSeconds % 3_600) / 60
+    val seconds = totalSeconds % 60
+
+    return buildString {
+        if (days > 0) append("${days}d ")
+        if (hours > 0 || days > 0) append("${hours}h ")
+        if (minutes > 0 || hours > 0 || days > 0) append("${minutes}m ")
+        append("${seconds}s")
     }
 }
+
 
 fun formatCountdownDateTimeLabel(
         context: Context,
@@ -99,11 +91,16 @@ fun formatCountdownDateTimeLabel(
         locale: Locale = Locale.getDefault(),
 ): String {
     val date =
-            java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, locale)
-                    .format(Date(event.targetEpochMillis))
+            java.text.DateFormat.getDateInstance(
+                    java.text.DateFormat.MEDIUM,
+                    locale,
+            ).format(Date(event.targetEpochMillis))
+
     val time = DateFormat.getTimeFormat(context).format(Date(event.targetEpochMillis))
+
     return "$date · $time"
 }
+
 
 fun localDateTimeToEpochMillis(
         year: Int,
